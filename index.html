@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LCARG — Leandro Chavero | Filmmaker y Edición de Videos</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-navy: #060911;
+      --orb-purple: #5b21b6;
+      --orb-blue: #2563eb;
+      --orb-cyan: #0891b2;
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-navy);
+      color: #f8fafc;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fondo ambiental con orbes flotantes para que la transparencia real sea visible */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(91, 33, 182, 0.24), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(8, 145, 178, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.20), transparent 46%),
+        #060911;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, var(--orb-purple) 0%, rgba(91, 33, 182, 0) 70%);
+      top: -120px;
+      left: 6%;
+      animation-duration: 20s;
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, var(--orb-cyan) 0%, rgba(8, 145, 178, 0) 70%);
+      top: 120px;
+      right: -60px;
+      animation-duration: 24s;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, var(--orb-blue) 0%, rgba(37, 99, 235, 0) 70%);
+      bottom: -80px;
+      left: 26%;
+      animation-duration: 22s;
+      animation-delay: -10s;
+    }
+
+    .orb-4 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, #7c3aed 0%, rgba(124, 58, 237, 0) 70%);
+      top: 42%;
+      left: -80px;
+      opacity: 0.42;
+      animation-duration: 19s;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(45px, -35px) scale(1.08);
+      }
+      100% {
+        transform: translate(-35px, 40px) scale(0.95);
+      }
+    }
+
+    /* Superficie Liquid Glass flotante para Navbar */
+    .glass-navbar {
+      background: rgba(10, 10, 18, 0.15);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Barra de búsqueda 100% transparente sin estilos por defecto del navegador */
+    .glass-search {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .glass-search:focus-within {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(147, 197, 253, 0.45);
+    }
+
+    .glass-search input,
+    .glass-search input:focus,
+    .glass-search input:active,
+    .glass-search input:hover {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .glass-search input::-webkit-search-decoration,
+    .glass-search input::-webkit-search-cancel-button,
+    .glass-search input::-webkit-search-results-button,
+    .glass-search input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      display: none;
+    }
+
+    .cart-gradient-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 60%, #a855f7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 4px 18px rgba(139, 92, 246, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .cart-gradient-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 24px rgba(139, 92, 246, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Título principal con degradado cian/violeta */
+    .hero-gradient-text {
+      background: linear-gradient(110deg, #e0c3fc 0%, #a78bfa 32%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Botones Liquid Glass del Hero */
+    .liquid-btn {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.09) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9999px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-btn::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 10%;
+      right: 10%;
+      height: 40%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    .liquid-btn-primary {
+      box-shadow:
+        0 10px 30px rgba(37, 99, 235, 0.38),
+        0 0 22px rgba(139, 92, 246, 0.25),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -6px 14px rgba(56, 189, 248, 0.32);
+    }
+
+    .liquid-btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(147, 197, 253, 0.72);
+      box-shadow:
+        0 14px 36px rgba(37, 99, 235, 0.52),
+        0 0 30px rgba(103, 232, 249, 0.38),
+        inset 0 2px 8px rgba(255, 255, 255, 0.6),
+        inset 0 -6px 16px rgba(56, 189, 248, 0.45);
+    }
+
+    .liquid-btn-secondary {
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -5px 12px rgba(255, 255, 255, 0.12);
+    }
+
+    .liquid-btn-secondary:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(255, 255, 255, 0.16),
+        inset 0 2px 8px rgba(255, 255, 255, 0.5),
+        inset 0 -5px 14px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Marco 16:9 Liquid Glass con bordes especulares (listo para GIF) */
+    .liquid-video-frame {
+      position: relative;
+      border-radius: 2.25rem;
+      padding: 12px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(103, 232, 249, 0.10) 28%,
+        rgba(255, 255, 255, 0.03) 55%,
+        rgba(167, 139, 250, 0.14) 82%,
+        rgba(255, 255, 255, 0.26) 100%
+      );
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.55),
+        0 0 42px rgba(56, 189, 248, 0.18),
+        0 0 60px rgba(139, 92, 246, 0.14),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 8px rgba(56, 189, 248, 0.28),
+        inset 2px 0 8px rgba(192, 132, 252, 0.22);
+    }
+
+    .liquid-video-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2.25rem;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 32%);
+      pointer-events: none;
+    }
+
+    /* Contenedor cuadrado de avatar en sección Profile */
+    .glass-avatar-box {
+      position: relative;
+      border-radius: 1.75rem;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(139, 92, 246, 0.08) 100%
+      );
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 12px rgba(103, 232, 249, 0.16);
+    }
+
+    /* Tarjeta de perfil y sección Contratar translúcidas */
+    .glass-profile-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 1.75rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .profile-gradient-heading {
+      background: linear-gradient(90deg, #67e8f9 0%, #818cf8 52%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Orbes ambientales detrás de todo el contenido -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+  </div>
+
+  <!-- Barra de navegación flotante Liquid Glass (3 columnas exactas: Logo | Search | Contacto) -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 pt-4">
+    <nav class="glass-navbar max-w-7xl mx-auto rounded-full px-4 sm:px-6 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 w-full">
+      <!-- Izquierda: Logo LCARG -->
+      <a href="#top" class="flex items-center justify-self-start shrink-0 gap-2.5">
+        <span class="w-8 h-8 rounded-full flex items-center justify-center bg-white/10 border border-white/25 shadow-inner shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lcargLogoGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8" />
+                <stop offset="0.5" stop-color="#818cf8" />
+                <stop offset="1" stop-color="#c084fc" />
+              </linearGradient>
+            </defs>
+            <path d="M18.5 4.5C11.3 4.5 5.5 10.3 5.5 17.5C5.5 23.8 9.9 29 15.8 30.2C11.9 28.4 9.2 24.4 9.2 19.8C9.2 13.7 13.9 8.7 19.8 8.3C22.2 8.1 24.4 8.8 26.2 10C24.5 6.7 21.8 4.5 18.5 4.5Z" fill="url(#lcargLogoGrad)" />
+            <circle cx="22.5" cy="18.5" r="4.5" fill="url(#lcargLogoGrad)" opacity="0.88" />
+          </svg>
+        </span>
+        <span class="text-base sm:text-lg font-extrabold tracking-wide bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent shrink-0">
+          LCARG
+        </span>
+      </a>
+
+      <!-- Centro: Barra de búsqueda 100% transparente -->
+      <div class="glass-search flex items-center gap-2 rounded-full px-3 sm:px-4 py-1.5 w-32 sm:w-56 md:w-72 justify-self-center">
+        <svg class="w-4 h-4 text-slate-300/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+          class="w-full text-xs sm:text-sm text-white placeholder-slate-400/75"
+        />
+      </div>
+
+      <!-- Derecha: Botón Contacto fijado al borde derecho -->
+      <a
+        href="#contratar"
+        class="cart-gradient-btn inline-flex items-center justify-center justify-self-end text-xs sm:text-sm font-semibold text-white rounded-full px-4 sm:px-5 py-1.5 shrink-0 whitespace-nowrap cursor-pointer"
+      >
+        Contacto
+      </a>
+    </nav>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20 space-y-14 sm:space-y-20">
+
+    <!-- Sección Hero (2 columnas) -->
+    <section id="trabajos" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Columna Izquierda: Texto y Botones -->
+      <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+        <h1 class="text-4xl sm:text-5xl xl:text-[54px] font-extrabold leading-[1.08] tracking-tight hero-gradient-text">
+          Filmaker y<br />edición de videos
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300/85 font-normal tracking-wide">
+          Hecho con Adobe After Effects y Davinci Resolve
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+          <a
+            href="#contacto"
+            class="liquid-btn liquid-btn-primary inline-flex items-center justify-center px-7 py-3.5 text-sm sm:text-[15px] font-semibold text-white cursor-pointer"
+          >
+            Mis trabajos
+          </a>
+
+          <a
+            href="https://www.youtube.com/@ElBergen99"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="liquid-btn liquid-btn-secondary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-[15px] font-semibold text-white cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>YT Channel</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Contenedor 16:9 Liquid Glass (listo para GIF) -->
+      <div class="lg:col-span-7">
+        <div class="liquid-video-frame w-full">
+          <div class="relative rounded-[1.6rem] overflow-hidden bg-white/[0.02] border border-white/10 aspect-[16/9] w-full flex items-center justify-center shadow-inner">
+            <!-- Reemplazar por <img src="tu-animacion.gif" ... /> -->
+            <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-slate-400/60 select-none">
+              16:9 — Espacio para GIF
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Perfil / Acerca de (2 columnas) -->
+    <section id="contacto" class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <!-- Izquierda: Contenedor cuadrado Liquid Glass con retícula de cámara y avatar -->
+      <div class="md:col-span-4 lg:col-span-3 flex">
+        <div class="glass-avatar-box w-full aspect-square max-w-[260px] mx-auto md:max-w-none flex items-center justify-center p-6 overflow-hidden">
+          <!-- Retícula de enfoque de cámara (SVG) -->
+          <svg class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] text-white/35 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <!-- Círculos sutiles -->
+            <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 6" opacity="0.45" />
+            <!-- Líneas de calibración -->
+            <line x1="12" y1="100" x2="48" y2="100" stroke="currentColor" stroke-width="1" opacity="0.55" />
+            <line x1="152" y1="100" x2="188" y2="100" stroke="currentColor" stroke-width="1" opacity="0.55" />
+            <line x1="100" y1="12" x2="100" y2="48" stroke="currentColor" stroke-width="1" opacity="0.55" />
+            <line x1="100" y1="152" x2="100" y2="188" stroke="currentColor" stroke-width="1" opacity="0.55" />
+            <!-- Esquinas de enfoque -->
+            <path d="M58 76V64C58 60.6863 60.6863 58 64 58H76" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M124 58H136C139.314 58 142 60.6863 142 64V76" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M58 124V136C58 139.314 60.6863 142 64 142H76" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M124 142H136C139.314 142 142 139.314 142 136V124" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+
+          <!-- Silueta minimalista de usuario -->
+          <div class="relative z-10 w-24 h-24 rounded-full bg-white/10 border border-white/25 backdrop-blur-md flex items-center justify-center shadow-inner">
+            <svg class="w-14 h-14 text-slate-200/90" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Derecha: Tarjeta de presentación translúcida -->
+      <div class="md:col-span-8 lg:col-span-9 flex">
+        <div class="glass-profile-card w-full p-7 sm:p-9 lg:p-11 flex flex-col justify-center space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight profile-gradient-heading">
+            Leandro Chavero — Creador de Contenido &amp; VFX
+          </h2>
+          <p class="text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-200/85 font-normal max-w-4xl">
+            Mi nombre es Leandro Chavero y hago videos para Youtube, para eventos, para empresas y para publicidad, hago efectos visuales, 3D, modelados y todo tipo de VFX, mis precios son increíbles y trabajo en remoto también, me puedes contactar en la sección Contacto, espero que en este sitio web encuentres lo que buscas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Contratar (Liquid Glass) -->
+    <section id="contratar" class="scroll-mt-24">
+      <div class="glass-profile-card relative overflow-hidden p-8 sm:p-10 lg:p-14 text-center flex flex-col items-center justify-center space-y-6">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent pointer-events-none"></div>
+
+        <div class="space-y-3 max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight hero-gradient-text">
+            Contratar
+          </h2>
+          <p class="text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-300/90 font-normal">
+            Contame sobre tu proyecto y hagámoslo realidad. Ediciones para YouTube, eventos, publicidad, modelado 3D y efectos visuales (VFX) con trabajo 100% remoto.
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLScgpeZFyiusvWmLOL_AnrVME3jseZQkaeldLtmHvoiaJQaK6A/viewform?usp=publish-editor"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cart-gradient-btn inline-flex items-center justify-center gap-2.5 text-sm sm:text-base font-semibold text-white rounded-full px-8 py-4 cursor-pointer"
+          >
+            <span>Completar formulario de contacto</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
